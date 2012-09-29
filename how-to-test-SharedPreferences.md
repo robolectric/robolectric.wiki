@@ -1,4 +1,4 @@
-Its possible to test `SharedPreferences` by invoking `Robolectric.application.getSharedPreferences` and doing any assertion on data read from the result `SharedPreferences` object.
+Its possible to test `SharedPreferences` by getting a `SharedPreferences` object by invoking `Robolectric.application.getSharedPreferences` and doing any assertion on data read from the result object.
 
 ```
 SharedPreferences mPrefs;
