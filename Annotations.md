@@ -46,7 +46,7 @@ The `@Values` annotation causes the test runner to load localized strings for th
 
 This effectively reloads all resources and can be a bit of a memory hog as your app and language set grow.
 
-## Internationalization Strict Mode
+## Strict Mode
 
 `@EnableStrictI18n` and `@DisableStrictI18n` allow you to toggle StrictI8N mode on and off.  You can learn more about this feature at [Using Robolectric to Validate Android Internationalization](http://digitaldumptruck.jotabout.com/?p=828)
 
