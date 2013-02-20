@@ -3,7 +3,7 @@ A way to test the protected onHandleIntent() method of an IntentService is to ex
 then simply invoke onHandleIntent of the new class in the test case.
 
 in order to test the incoming intent for right parameters use getNextStartedService of a 
-shdaow Activity and do your assertion on the returned intent.
+shadow Activity and do your assertion on the returned intent.
 
 ```
 class MyServiceTestable extends MyService {
