@@ -2,11 +2,7 @@
 See here
 http://marakana.com/forums/android/examples/60.html
 # 2. Create test unit for service
-`
-package com.example.a7;
-
-
-
+`package com.example.a7;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
@@ -50,5 +46,4 @@ public class MainActivityTest {
         ShadowIntent si = Robolectric.shadowOf(intent);
         Assert.assertEquals(si.getComponent().getClassName(), MyService.class.getName());
     }
-}
-`
+}`
