@@ -1,6 +1,5 @@
 # 1. Create android service project to test
-See here
-http://marakana.com/forums/android/examples/60.html
+See http://marakana.com/forums/android/examples/60.html for this example
 # 2. Create test unit for service
 `package com.example.a7;
 import org.junit.Assert;
