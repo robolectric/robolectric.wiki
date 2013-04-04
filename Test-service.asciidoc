@@ -1,6 +1,6 @@
-# 1. Create android service project to test
+1. Create android service project to test
 See http://marakana.com/forums/android/examples/60.html for this example
-# 2. Create test unit for service
+2. Create test unit for service
 Code Unit Test
 `package com.example.a7;
 import org.junit.Assert;
