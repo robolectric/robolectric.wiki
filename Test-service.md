@@ -2,7 +2,7 @@
 <h1>1. Create android service project to test</h1>
 See http://marakana.com/forums/android/examples/60.html for this example
 <h1>2. Create test unit for service</h1>
-<b>Code Unit Test</b>
+<b>Code</b>
 <pre>
 package com.example.a7;
 import org.junit.Assert;
