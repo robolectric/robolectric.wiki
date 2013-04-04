@@ -1,4 +1,3 @@
-
 <h1>1. Create android service project to test</h1>
 See http://marakana.com/forums/android/examples/60.html for this example
 <h1>2. Create test unit for service</h1>
