@@ -1,8 +1,9 @@
-1. Create android service project to test
+<h1>1. Create android service project to test</h1>
 See http://marakana.com/forums/android/examples/60.html for this example
-2. Create test unit for service
-Code Unit Test
-`package com.example.a7;
+<h1>2. Create test unit for service</h1>
+<b>Code Unit Test</b>
+<pre>
+package com.example.a7;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
@@ -46,4 +47,5 @@ public class MainActivityTest {
         ShadowIntent si = Robolectric.shadowOf(intent);
         Assert.assertEquals(si.getComponent().getClassName(), MyService.class.getName());
     }
-}`
+}
+</pre>
