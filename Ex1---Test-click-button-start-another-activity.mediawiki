@@ -1,0 +1,172 @@
+<h1>
+Introduce
+</h1>
+This tip show you the steps to create a simple test for beginner. When I compose this tip, I hope i can write a basic knowledge about robolectric. So please contact me if this tip is wrong.
+
+<h1>
+Environment
+</h1>
+OS: linux
+java: 1.7
+IDE: eclipse
+robolectric 2.0 alpha 2
+<h1>
+Step 1. Create android application by eclipse
+</h1>
+    Application Name a1
+    Project name a1
+    Package: com.example.a1
+<h1>
+Step 2. Create another activity
+</h1>
+Create AnotherActivity.java in com.example.a1 package
+<pre>
+public class AnotherActivity  extends Activity{
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.another);
+    }
+}
+</pre>
+
+Create another.xml in res/layout
+
+<pre>
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical" >
+
+    <TextView
+        android:id="@+id/txt"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="Another activity"
+        android:gravity="center"
+    />
+</LinearLayout>
+</pre>
+
+<h1>
+Step 3. Coding for main screen
+</h1>
+Edit MainActivity.java
+<pre>
+package com.example.a1;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+
+public class MainActivity extends Activity {
+    /** Called when the activity is first created. */
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        
+        findViewById(R.id.btn).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(AnotherActivity.class);
+            }
+        });
+        
+    }
+    
+    private void startActivity(Class<? extends Activity> activityClass) {
+        Intent intent = new Intent();
+        intent.setClassName(getPackageName(), activityClass.getName());
+        startActivity(intent);
+    }
+}
+</pre>
+Edit layout activity_main.xml
+<pre>
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+
+    <Button
+        android:id="@+id/btn"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/lblBtn"
+    />
+</LinearLayout>
+</pre>
+<h1>
+Step 4. Create Test project
+</h1>
+Create test folder in root project path. <br />
+Create package com.example.a1 in test folder. <br />
+Create MainActivityTest class in this package. <br />
+<pre>
+package com.example.a1;
+
+import static org.robolectric.Robolectric.shadowOf;
+import static org.junit.Assert.assertEquals;
+
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import android.content.Intent;
+import android.widget.Button;
+
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.shadows.ShadowActivity;
+import org.robolectric.shadows.ShadowIntent;
+
+@RunWith(RobolectricTestRunner.class)
+public class MainActivityTest {
+    MainActivity mainActivity;
+
+    @Before
+    public void setup(){
+        mainActivity = new MainActivity();
+    }
+
+    @Test
+    public void testButtonClickShouldStartAnotherActivity() throws Exception{
+        mainActivity.onCreate(null);
+        Button btn = (Button) mainActivity.findViewById(R.id.btn);
+        btn.performClick();
+        
+        ShadowActivity shadowActivity = shadowOf(mainActivity);
+        Intent intent = shadowActivity.getNextStartedActivity();
+        ShadowIntent shadowIntent = shadowOf(intent);
+        assertEquals(shadowIntent.getComponent().getClassName(), AnotherActivity.class.getName());
+    }
+}
+</pre>
+<h1>
+Step 5. Configuration and run
+</h1>
+ - Configurate build path
+   - Right click a1 project
+   - Select "Refesh"
+   - Right click a1
+   - Select "Build Path" => "Configure Build Path..."
+   - Add JUnit library on library tab
+   - Add robolectric-X.X.X-jar-with-dependencies.jar (remember! - using dependencies for this tutor)
+   - Add android.jar from <your android install directory>/platforms/android-8/android.jar
+   - Add maps.jar from <your android install directory>/add-ons/addon_google_apis_google_inc_8/libs/maps.jar
+ - Configurate and run test unit
+   - Go to "Run" => "Run Configuration"  
+   - Double click "JUnit" (not "Android JUnit Test")
+   - Name: a1-test
+   - Select the "Run all tests in the selected project, package or source folder:" radio button
+   - Click the "Search" button
+   - Select "a1"
+   - TestRunner: JUnit 4
+   - Click on the link "Multiple launchers available Select one…" at the bottom of the dialog
+   - Check the “Use configuration specific settings” box
+   - Select "Eclipse JUnit Launcher"
+   - Click "OK"
+   - Click "Run"
