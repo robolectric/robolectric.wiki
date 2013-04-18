@@ -1,4 +1,4 @@
-
+<hr />
 <h1>
 Introduction
 </h1>
@@ -173,6 +173,6 @@ Step 5. Configuration and run
    - Click "Run"
 
 <h1>
-Code>
+Source code
 </h1>
 https://github.com/tyanhly/a1.git
