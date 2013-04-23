@@ -46,8 +46,10 @@ Edit layout activity_main.xml as following:
 The simple layout help us test that when we touch button_show_alert_dialog button it will show the dialog.
 
 <h1>
-Step 3. Write java code - When we click on button_show_alert_dialog button, the dialog which have 2 button "Cancel" and "OK" appear. Functions of 2 button are "Ok" button for closing program and "CANCEL" button for closing dialog.
+Step 3. Write java code
 </h1>
+When we click on button_show_alert_dialog button, the dialog which have 2 button "Cancel" and "OK" appear. Functions of 2 button are "Ok" button for closing program and "CANCEL" button for closing dialog.<br/>
+
 Edit MainActivity.java
 <pre>
 package com.example.a4;
