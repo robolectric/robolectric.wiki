@@ -16,7 +16,7 @@ Step 1. Create android application by eclipse
     Application Name a2
     Project name a2
     Package: com.example.a2
-<h1>
+
 <hr />
 <h1>1. Create android service project to test</h1>
 See http://marakana.com/forums/android/examples/60.html for this example
