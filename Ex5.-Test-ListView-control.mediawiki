@@ -1,0 +1,166 @@
+<hr />
+<h1>
+Introduction
+</h1>
+This tip show you an example for testing ListView control in Android. We can know how do robolectric test ListView control. In this example, the 2 testcases will test the number of list view before and after the ListView change the number of items.
+
+<h1>
+Environment
+</h1>
+OS: linux
+java: 1.7
+IDE: eclipse
+robolectric 2.0 alpha 2
+<h1>
+Step 1. Create android application by eclipse
+</h1>
+    Application Name a5
+    Project name a5
+    Package: com.example.a5
+<h1>
+Step 2. Edit layout.xml
+</h1>
+
+<pre>
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+
+    <ListView
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:id = "@+id/listview"
+    />
+
+</LinearLayout>
+</pre>
+
+<h1>
+Step 3. Coding for set list data and trigger on item click event.
+</h1>
+Edit MainActivity.java
+<pre>
+package com.example.a5;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+
+public class MainActivity extends Activity {
+    String[] countries = new String[] { "Android", "iOS", "Firefox", "Ubuntu",
+            "Windows", "Maemo", };
+    ArrayAdapter<String> adapter;
+    ArrayList<String> list;
+    
+    /** Called when the activity is first created. */
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        
+        list = new ArrayList<String>(Arrays.asList(countries));
+        
+        adapter = new ArrayAdapter<String>(this,
+                android.R.layout.simple_list_item_multiple_choice, list);
+        
+        final ListView listView = (ListView) findViewById(R.id.listview);
+        
+        listView.setAdapter(adapter);
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            
+            @Override
+            public void onItemClick(AdapterView<?> parentView, View childView,
+                    int position, long id) {
+                adapter.remove(list.get(position));
+                listView.setAdapter(adapter);
+            }
+            
+        });
+        listView.setTextFilterEnabled(true);
+        Log.d("Debuga5", "" + listView.getCount());
+    }
+}
+</pre>
+
+<h1>
+Step 4. Create Test project
+</h1>
+Create test folder in root project path. <br />
+Create package com.example.a5 in test folder. <br />
+Create MainActivityTest class in this package. <br />
+<pre>
+package com.example.a5;
+
+import org.junit.Assert;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import android.widget.AbsListView;
+import android.widget.ListView;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.shadows.ShadowListView;
+
+@RunWith(RobolectricTestRunner.class)
+public class MainActivityTest {
+    MainActivity mainActivity;
+    ListView listView;
+    @Before
+    public void setup(){
+        mainActivity = new MainActivity();
+        mainActivity.onCreate(null);
+        listView = (ListView) mainActivity.findViewById(R.id.listview);
+    }
+
+    @Test
+    public void shouldShowListViewHas6Items() throws Exception{
+        Assert.assertEquals(listView.getCount(), 6);
+    }
+
+    @Test
+    public void shouldDeleteItemWhenClickOnIt() throws Exception{
+        listView.performItemClick(listView, 0, 0);
+        Assert.assertTrue(listView.getItemAtPosition(0).toString().equals("Android"));
+
+        Assert.assertEquals(listView.getCount(),5);
+    }
+}
+</pre>
+<h1>
+Step 5. Configuration and run
+</h1>
+ - Configurate build path
+   - Right click a5 project
+   - Select "Refesh"
+   - Right click a5
+   - Select "Build Path" => "Configure Build Path..."
+   - Add JUnit library on library tab
+   - Add robolectric-X.X.X-jar-with-dependencies.jar (remember! - using dependencies for this tutor)
+   - Add android.jar from <your android install directory>/platforms/android-17/android.jar
+   - Add maps.jar from <your android install directory>/add-ons/addon_google_apis_google_inc_17/libs/maps.jar
+ - Configurate and run test unit
+   - Go to "Run" => "Run Configuration"  
+   - Double click "JUnit" (not "Android JUnit Test")
+   - Name: a5-test
+   - Select the "Run all tests in the selected project, package or source folder:" radio button
+   - Click the "Search" button
+   - Select "a5"
+   - TestRunner: JUnit 4
+   - Click on the link "Multiple launchers available Select one…" at the bottom of the dialog
+   - Check the “Use configuration specific settings” box
+   - Select "Eclipse JUnit Launcher"
+   - Click "OK"
+   - Click "Run"
+
+<h1>
+Source code
+</h1>
+https://github.com/tyanhly/a1.git
