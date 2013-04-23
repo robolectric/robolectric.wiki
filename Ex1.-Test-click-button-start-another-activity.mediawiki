@@ -156,8 +156,8 @@ Step 5. Configuration and run
    - Select "Build Path" => "Configure Build Path..."
    - Add JUnit library on library tab
    - Add robolectric-X.X.X-jar-with-dependencies.jar (remember! - using dependencies for this tutor)
-   - Add android.jar from <your android install directory>/platforms/android-8/android.jar
-   - Add maps.jar from <your android install directory>/add-ons/addon_google_apis_google_inc_8/libs/maps.jar
+   - Add android.jar from <your android install directory>/platforms/android-17/android.jar
+   - Add maps.jar from <your android install directory>/add-ons/addon_google_apis_google_inc_17/libs/maps.jar
  - Configurate and run test unit
    - Go to "Run" => "Run Configuration"  
    - Double click "JUnit" (not "Android JUnit Test")
