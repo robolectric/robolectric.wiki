@@ -1,5 +1,3 @@
-Welcome to the robolectric wiki!
+The goal of this wiki is to share tips about how to test specific parts of Android.
 
-You're welcome to share here your ideas/how-tos and code snippets for testing specific parts of an Android application.
-
-Please visit the '[Pages](https://github.com/pivotal/robolectric/wiki/_pages)' section to learn what others have shared.
+* [Customizing the Test Runner](Customizing the Test Runner)
