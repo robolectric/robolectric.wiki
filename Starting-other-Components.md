@@ -44,7 +44,7 @@ In order to test this, we can check that when a user clicks on the "Login" butto
             WelcomeActivity activity = controller.create().start().resume().get();
             activity.findViewById(R.id.login).performClick();
 
-            Intent expectedIntent = new Intent(Robolectric.appliation, WelcomeActivity.class);
+            Intent expectedIntent = new Intent(Robolectric.application, WelcomeActivity.class);
             assertThat(shadowOf(activity).getNextStartedActivity()).isEqualTo(expectedIntent);
         }
     }
