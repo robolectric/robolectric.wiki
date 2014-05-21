@@ -1,3 +1,1 @@
-## Testing Tips
-
-* [[Starting other Components|Starting-other-Components]]
+Describe this page.
