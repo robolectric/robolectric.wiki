@@ -1,16 +1,29 @@
-1. Perform a dry run of the release to make sure that everything works:
+1. Update the version number:
 
     ```
-    mvn -DdryRun=true clean release:clean release:prepare
+    mvn versions:set -D newVersion=<version number>
     ```
 
-2. Perform the actual release build:
+2. Commit and tag the changes:
 
     ```
-    mvn clean release:clean release:prepare
+    git commit -am "Bump version to <version number>."   
+    git tag -a -m "Version <version number>" robolectric-<version number>
     ```
 
-3. Double check that you have the release credentials in your settings.xml:
+3. Perform the actual release build:
+
+    ```
+    ./scripts/deploy-release.sh
+    ```
+
+4. Update the version number for the next release:
+
+   ```
+   mvn versions:set -D newVersion <version number + 1>-SNAPSHOT
+   ```
+
+5. Double check that you have the release credentials in your settings.xml:
 
     ```
     <settings>
@@ -29,16 +42,10 @@
     </settings>
     ```
 
-4. Upload the release artifacts to Sonatype:
+6. Log into Sonatype, close and release the staging repository.
 
-    ```
-    mvn release:perform
-    ```
+7. Download the released Javadocs and check them into the `robolectric.github.io` repository.
 
-5. Log into Sonatype, close and release the staging repository.
+8. Update the mailing list, Twitter account, and blog.
 
-6. Download the released Javadocs and check them into the `robolectric.github.io` repository.
-
-7. Update the mailing list, Twitter account, and blog.
-
-8. Sit back and have a beer.
+9. Sit back and have a beer.
