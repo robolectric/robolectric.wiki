@@ -1,6 +1,6 @@
 ## Full working example
 
-Looking for an example? Check out the `PowerMock` and `PowerMockAPI21` branches [here](https://github.com/WonderCsabo/deckard-gradle/tree/PowerMockAPI21).
+Looking for an example? Check out the [`PowerMock`](https://github.com/WonderCsabo/deckard-gradle/tree/PowerMock) branch.
 
 ## Steps to add `PowerMock` to a project which is using `Robolectric`
 
@@ -12,38 +12,10 @@ Make sure to have these dependencies in addition to the standard `Robolectric` d
 testCompile "org.powermock:powermock-module-junit4:1.6.2"
 testCompile "org.powermock:powermock-module-junit4-rule:1.6.2"
 testCompile "org.powermock:powermock-api-mockito:1.6.2"
-testCompile 'org.ogce:xpp3:1.1.6'
-testCompile 'com.thoughtworks.xstream:xstream:1.4.2'
+testCompile "org.powermock:powermock-classloading-xstream:1.6.2"
 ```
 
-### Create the following class:
-```java
-package org.powermock.classloading; // this package is intended!
-
-import com.thoughtworks.xstream.XStream;
-import com.thoughtworks.xstream.io.xml.Xpp3Driver;
-
-import org.powermock.classloading.spi.DeepClonerSPI;
-
-public class DeepCloner implements DeepClonerSPI {
-	private final XStream xStream;
-
-	public DeepCloner(ClassLoader classLoader) {
-		xStream = new XStream(null, null, new Xpp3Driver());
-		xStream.omitField(ClassloaderExecutor.class, "classloader");
-		xStream.setClassLoader(classLoader);
-	}
-
-	public <T> T clone(T objectToClone) {
-		final String serialized = xStream.toXML(objectToClone);
-		return (T) xStream.fromXML(serialized);
-	}
-}
-```
-
-This class is needed to work around issue [#1855](https://github.com/robolectric/robolectric/issues/1855).
-
-### Finally, create your test class:
+### Create your test class:
 
 ```java
 @RunWith(RobolectricGradleTestRunner.class)
