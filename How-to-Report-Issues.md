@@ -19,7 +19,7 @@ The Robolectric Github repository issue tracker is not a support forum. The issu
  - Android version(e.g. `@Config(sdk = 16)`)
    - Robolectric [supports](https://github.com/robolectric/robolectric/blob/ed57c3393646ca79bc69d4958feeca583c0850a6/scripts/deploy-release.sh) APIs: 16, 17, 18, 19 and 21
  - Reproduction steps
-   - Example code(implementation and Robolectric test)
+   - [Example code](https://github.com/robolectric/robolectric/issues/1834)(implementation and Robolectric test when applicable)
 
 #### Spread the word
 
