@@ -4,13 +4,18 @@
 
 The Robolectric Github repository issue tracker is not a support forum. The issues it contains are known issues with Robolectric and tracks enhancement requests, for people working directly with source code. Please search existing issues (including closed ones) before submitting new reports. 
 
+### Before reporting any issues
+ - Use [Google](http://www.google.com/) to search for your your `failed test` or `stacktrace`
+ - Use [StackOverflow](http://stackoverflow.com/search?q=robolectric)
+ - [Search](https://github.com/robolectric/robolectric/issues) existing issues in the `issue tracker`
+
 ### General Outline
 
  - A meaningful summary
    - Include as many details about the issue as possible
    - Include stacktraces
- - Android version
-   - Robolectric supports APIs 16, 17, 18, 19 and 21
+ - Android version(e.g. `@Config(sdk = 16)`)
+   - Robolectric [supports](https://github.com/robolectric/robolectric/blob/ed57c3393646ca79bc69d4958feeca583c0850a6/scripts/deploy-release.sh) APIs: 16, 17, 18, 19 and 21
  - Reproduction steps
    - Example code(implementation and Robolectric test)
 
