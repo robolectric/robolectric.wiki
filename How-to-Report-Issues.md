@@ -20,7 +20,3 @@ The Robolectric Github repository issue tracker is not a support forum. The issu
    - Robolectric [supports](https://github.com/robolectric/robolectric/blob/ed57c3393646ca79bc69d4958feeca583c0850a6/scripts/deploy-release.sh) APIs: 16, 17, 18, 19 and 21
  - Reproduction steps
    - [Example code](https://github.com/robolectric/robolectric/issues/1834)(implementation and Robolectric test when applicable)
-
-#### Spread the word
-
-Reference this page when issues are created and are missing the steps in the above outline. 
