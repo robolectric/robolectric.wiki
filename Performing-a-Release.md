@@ -11,19 +11,7 @@
     git tag -a -m "Version <version number>" robolectric-<version number>
     ```
 
-3. Perform the actual release build:
-
-    ```
-    ./scripts/deploy-release.sh
-    ```
-
-4. Update the version number for the next release:
-
-   ```
-   mvn versions:set -D newVersion <version number + 1>-SNAPSHOT
-   ```
-
-5. Double check that you have the release credentials in your settings.xml:
+3. Double check that you have the release credentials in your settings.xml:
 
     ```
     <settings>
@@ -42,10 +30,32 @@
     </settings>
     ```
 
-6. Log into Sonatype, close and release the staging repository.
+4. Perform the actual release build:
 
-7. Download the released Javadocs and check them into the `robolectric.github.io` repository.
+    ```
+    ./scripts/deploy-release.sh
+    ```
 
-8. Update the mailing list, Twitter account, and blog.
+5. Update the version number for the next release:
 
-9. Sit back and have a beer.
+   ```
+   mvn versions:set -D newVersion=<version number + 1>-SNAPSHOT
+   ```
+
+6. Commit the new version number:
+
+   ```
+   git commit -am "Bump version to <version number + 1>."
+   ```
+
+7. Log into Sonatype and close the staging repository.
+
+8. Use the staging repository URL to test the uploaded artifacts.
+
+9. Once you've confirmed that everything is ok, release the staging artifacts.
+
+10. Download the released Javadocs and check them into the `robolectric.github.io` repository.
+
+11. Update the mailing list, Twitter account, and blog.
+
+12. Sit back and have a beer.
