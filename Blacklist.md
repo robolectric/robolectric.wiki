@@ -5,8 +5,9 @@ My main objections to these clones are:
 * should not be forced to pay for something that can be obtained freely
 * the apps are often buggy and are never thoroughly tested
 
-Paid for:
-[Holy Bible 40 versions offline](http://www.amazon.com/Holy-Bible-40-versions-offline/dp/B00J72D6ZS)
-Ads:
-[Holy Bible: Reader Assistant](https://play.google.com/store/apps/details?id=com.ian.holybible.android)
-[Bible](https://play.google.com/store/apps/details?id=cm.bible.all.forworld)
+### Paid for
+[Holy Bible 40 versions offline](http://www.amazon.com/Holy-Bible-40-versions-offline/dp/B00J72D6ZS)  
+
+### Ads
+[Holy Bible: Reader Assistant](https://play.google.com/store/apps/details?id=com.ian.holybible.android)  
+[Bible](https://play.google.com/store/apps/details?id=cm.bible.all.forworld)  
