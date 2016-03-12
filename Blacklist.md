@@ -1,4 +1,4 @@
-A list of sites that have fraudulently copied And Bible and either included adverts or charge for it's use.  I have not been very successful in getting these sites removed and feel the best approach is tive the apps enough bad reviews that people they are being tricked.
+A list of sites that have fraudulently copied And Bible and either included adverts or charge for it's use.  I have not been totally successful in getting these sites removed and feel the best approach may be to give the apps enough bad reviews that people know they are being tricked.
 
 My main objections to these clones are:
 * people should not have to endure adverts while reading the Bible
