@@ -1,51 +1,35 @@
-1. Update the version number:
-
-    ```
-    mvn versions:set -D newVersion=<version number>
-    ```
+1. Update the version number. Edit `gradle.properties` `version` to remove `-SNAPSHOT`.
 
 2. Commit and tag the changes:
 
     ```
     git commit -am "Bump version to <version number>."   
     git tag -a -m "Version <version number>" robolectric-<version number>
+    git push --tags
     ```
 
-3. Double check that you have the release credentials in your settings.xml:
+3. Ensure you have imported the gpg signing keys, and you have signing and release credentials in your `~/.gradle/gradle.properties`:
 
     ```
-    <settings>
-        <servers>
-            <server>
-                <id>sonatype-nexus-snapshots</id>
-                <username>username</username>
-                <password>password</password>
-            </server>
-            <server>
-                <id>sonatype-nexus-staging</id>
-                <username>username</username>
-                <password>password</password>
-            </server>
-        </servers>
-    </settings>
+    signing.keyId=B408DBD5
+    signing.password=********
+    signing.secretKeyRingFile=/home/_____/.gnupg/secring.gpg
+    systemProp.sonatype-login=********
+    systemProp.sonatype-password=********
     ```
 
 4. Perform the actual release build:
 
     ```
-    ./scripts/deploy-release.sh
+    ./gradlew clean test upload
     ```
 
-5. Update the version number for the next release:
+5. Update the version number for the next release. Edit `gradle.properties` `version` to bump the version number and reinstate the `-SNAPSHOT` suffix.
+
+6. Commit the new development version number:
 
    ```
-   mvn versions:set -D newVersion=<version number + 1>-SNAPSHOT
-   ```
-
-6. Commit the new version number:
-
-   ```
-   git commit -am "Bump version to <version number + 1>."
+   git commit -am "Bump version to <version number + 1>-SNAPSHOT."
    ```
 
 7. Log into Sonatype and close the staging repository.
