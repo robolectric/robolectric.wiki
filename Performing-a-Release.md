@@ -41,7 +41,7 @@
 10. Download the released Javadocs and check them into the `robolectric.github.io` repository.
 
 11. Bump related projects to use the latest version:
-* https://github.com/robolectric/deckard/blob/master/build.gradle
+## https://github.com/robolectric/deckard/blob/master/build.gradle
 
 11. Update the mailing list, Twitter account, and blog.
 
