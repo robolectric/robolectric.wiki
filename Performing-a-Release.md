@@ -1,4 +1,4 @@
-1. Update the version number. Edit `gradle.properties` `version` to remove `-SNAPSHOT`.
+1. Update the version number. Edit `gradle.properties` `version` to remove `-SNAPSHOT`. Update `README.md`.
 
 2. Commit and tag the changes:
 
@@ -41,8 +41,8 @@
 10. Download the released Javadocs and check them into the `robolectric.github.io` repository.
 
 11. Bump related projects to use the latest version:
-## https://github.com/robolectric/deckard/blob/master/build.gradle
+    * https://github.com/robolectric/deckard/blob/master/build.gradle
 
-11. Update the mailing list, Twitter account, and blog.
+12. Update the mailing list, Twitter account, and blog.
 
-12. Sit back and have a beer.
+13. Sit back and have a beer.
