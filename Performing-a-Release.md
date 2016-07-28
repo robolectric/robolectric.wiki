@@ -1,4 +1,4 @@
-1. Update the version number. Edit `gradle.properties` `version` to remove `-SNAPSHOT`.
+1. Update the version number. Edit `/build.gradle` `version` to remove `-SNAPSHOT`.
 1. Update `README.md`.
 1. Commit and tag the changes:
 
@@ -22,7 +22,7 @@
     ```
     ./gradlew clean test upload
     ```
-1. Update the version number for the next release. Edit `gradle.properties` `version` to bump the version number and reinstate the `-SNAPSHOT` suffix.
+1. Update the version number for the next release. Edit `/build.gradle` `version` to bump the version number and reinstate the `-SNAPSHOT` suffix.
 1. Commit the new development version number:
 
    ```
