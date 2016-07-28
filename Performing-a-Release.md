@@ -1,4 +1,4 @@
-1. Write a blog post detailing changes, like [this one](http://robolectric.blogspot.com/2016/07/robolectric-312-is-released.html).
+1. Write a blog post detailing changes, like [this one](http://robolectric.blogspot.com/2016/07/robolectric-312-is-released.html). You can find changes using this command:
 
     ```
     git log --no-merges robolectric-3.1.1..robolectric-3.1.2
