@@ -28,7 +28,7 @@
    ```
    git commit -am "Bump version to <version number + 1>-SNAPSHOT."
    ```
-1. Log into [Sonatype](https://oss.sonatype.org) and close the staging repository.
+1. Log into [Sonatype](https://oss.sonatype.org/#stagingRepositories) and close the staging repository.
 1. Use the staging repository URL to test the uploaded artifacts.
 1. Once you've confirmed that everything is ok, release the staging artifacts.
 1. Download the released Javadocs and check them into the `robolectric.github.io` repository.
