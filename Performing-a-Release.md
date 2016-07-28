@@ -1,3 +1,7 @@
+1. Write a blog post detailing changes, like [this one](http://robolectric.blogspot.com/2016/07/robolectric-312-is-released.html).
+    ```
+    git log --no-merges robolectric-3.1.1..robolectric-3.1.2
+    ```
 1. Update the version number. Edit `/build.gradle` `version` to remove `-SNAPSHOT`.
 1. Update `README.md`.
 1. Commit and tag the changes:
@@ -35,5 +39,6 @@
 1. Bump docs and related projects to point at the latest version:
     * https://github.com/robolectric/robolectric.github.io/blob/source/source/getting-started.md
     * https://github.com/robolectric/deckard/blob/master/build.gradle
-1. Update the mailing list, Twitter account, and blog.
+1. Wait for the new version to appear at (Maven Central)[https://repo1.maven.org/maven2/org/robolectric/robolectric/].
+1. Update the [mailing list](http://groups.google.com/group/robolectric), [Twitter account](http://twitter.com/robolectric), and publish the blog post.
 1. Sit back and have a beer.
