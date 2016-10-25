@@ -8,8 +8,9 @@
 1. Commit and tag the changes:
 
     ```
-    git commit -am "Bump version to <version number>."   
-    git tag -a -m "Version <version number>" robolectric-<version number>
+    versionNumber=___
+    git commit -am "Bump version to $versionNumber."   
+    git tag -a -m "Version $versionNumber" robolectric-$versionNumber
     git push --tags
     ```
 1. Ensure you have imported the gpg signing keys, and you have signing and release credentials in your `~/.gradle/gradle.properties`:
