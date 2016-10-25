@@ -32,7 +32,7 @@
 1. Commit the new development version number:
 
    ```
-   git commit -am "Bump version to `expr $versionNumber + 1`-SNAPSHOT."
+   git commit -am "Bump version to _<next version number>_-SNAPSHOT."
    ```
 1. Log into [Sonatype](https://oss.sonatype.org/#stagingRepositories) and close the staging repository.
 1. Use the staging repository URL to test the uploaded artifacts.
