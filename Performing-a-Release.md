@@ -1,4 +1,4 @@
-1. Write a blog post detailing changes, like [this one](http://robolectric.blogspot.com/2016/07/robolectric-312-is-released.html). You can find changes using this command:
+1. Write up release notes on the GitHub [Releases page](https://github.com/robolectric/robolectric/releases). You probably want to be doing this as you go. You can find changes using this command:
 
     ```
     git log --no-merges robolectric-3.1.1..robolectric-3.1.2
@@ -42,5 +42,5 @@
     * https://github.com/robolectric/robolectric.github.io/blob/source/source/getting-started.md
     * https://github.com/robolectric/deckard/blob/master/build.gradle
 1. Wait for the new version to appear at (Maven Central)[https://repo1.maven.org/maven2/org/robolectric/robolectric/].
-1. Update the [mailing list](http://groups.google.com/group/robolectric), [Twitter account](http://twitter.com/robolectric), and publish the blog post.
+1. Publish the GitHub release notes. Update the [mailing list](http://groups.google.com/group/robolectric), [Twitter account](http://twitter.com/robolectric), and publish a blog post linking to the release notes.
 1. Sit back and have a beer.
