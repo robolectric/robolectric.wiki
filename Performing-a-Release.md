@@ -5,7 +5,6 @@
     git log --no-merges robolectric-3.1.1..robolectric-3.1.2
     ```
 1. Update the version number. Edit `/build.gradle` `version` to remove `-SNAPSHOT`.
-1. Update `README.md`.
 1. Commit and tag the changes:
 
     ```
@@ -40,6 +39,7 @@
 1. Once you've confirmed that everything is ok, release the staging artifacts.
 1. Download the released Javadocs and check them into the `robolectric.github.io` repository.
 1. Bump docs and related projects to point at the latest version:
+    * Update [`README.md`](https://github.com/robolectric/robolectric/blob/master/README.md).
     * https://github.com/robolectric/robolectric.github.io/blob/source/source/getting-started.md
     * https://github.com/robolectric/deckard/blob/master/build.gradle
 1. Wait for the new version to appear at (Maven Central)[https://repo1.maven.org/maven2/org/robolectric/robolectric/].
