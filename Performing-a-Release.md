@@ -11,7 +11,7 @@
     versionNumber=___
     git commit -am "Bump version to $versionNumber."   
     git tag -a -m "Version $versionNumber" robolectric-$versionNumber
-    git push --tags
+    git push && git push --tags
     ```
 1. Ensure you have imported the gpg signing keys, and you have signing and release credentials in your `~/.gradle/gradle.properties`:
 
