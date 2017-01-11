@@ -1,13 +1,13 @@
 1. Make sure all GitHub issues/pull requests targeted at this release are closed; close the release.
 1. Write up release notes on the GitHub [Releases page](https://github.com/robolectric/robolectric/releases). You probably want to be doing this as you go. You can find changes using this command:
 
-    ```
+    ```sh
     git log --no-merges robolectric-3.1.1..robolectric-3.1.2
     ```
 1. Update the version number. Edit `/build.gradle` `version` to remove `-SNAPSHOT`.
 1. Commit and tag the changes:
 
-    ```
+    ```sh
     versionNumber=___
     git commit -am "Bump version to $versionNumber."   
     git tag -a -m "Version $versionNumber" robolectric-$versionNumber
@@ -15,7 +15,7 @@
     ```
 1. Ensure you have imported the gpg signing keys, and you have signing and release credentials in your `~/.gradle/gradle.properties`:
 
-    ```
+    ```sh
     signing.keyId=B408DBD5
     signing.password=********
     signing.secretKeyRingFile=/home/_____/.gnupg/secring.gpg
@@ -25,19 +25,23 @@
 
 1. Perform the actual release build:
 
-    ```
+    ```sh
     ./gradlew clean test upload
     ```
 1. Update the version number for the next release. Edit `/build.gradle` `version` to bump the version number and reinstate the `-SNAPSHOT` suffix.
 1. Commit the new development version number:
 
-   ```
+   ```sh
    git commit -am "Bump version to <next version number>-SNAPSHOT."
    ```
 1. Log into [Sonatype](https://oss.sonatype.org/#stagingRepositories) and close the staging repository.
 1. Use the staging repository URL to test the uploaded artifacts.
 1. Once you've confirmed that everything is ok, release the staging artifacts.
-1. Download the released Javadocs and check them into the `robolectric.github.io` repository.
+1. Generate aggregated Javadocs and them into the `robolectric.github.io` repository:
+
+    ```sh
+    ./gradlew aggregateJavadocs    # files are in build/docs/javadoc/...
+    ```
 1. Bump docs and related projects to point at the latest version:
     * Update [`README.md`](https://github.com/robolectric/robolectric/blob/master/README.md).
     * https://github.com/robolectric/robolectric.github.io/blob/source/source/getting-started.md
