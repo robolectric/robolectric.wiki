@@ -10,6 +10,10 @@ Keys in the file:
 * `android_merged_resources`: Full path to the project's merged resources.
 * `android_merged_assets`: Full path to the project's merged assets.
 
+Note that Robolectric expects that build systems will have performed final `R.class` generation by the time unit tests are run.
+
+Example:
+
 ```properties
 android_sdk_home=/some/path/Android/Sdk/platforms/android-25
 android_merged_assets=/some/path/MyApp/app/build/intermediates/assets/debug
