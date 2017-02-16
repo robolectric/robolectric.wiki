@@ -1,3 +1,5 @@
+**NOTE:** PowerMock integration is currently broken, but will be fixed with Robolectric 3.3.
+
 ## Full working example
 
 Looking for an example? Check out the [`PowerMock`](https://github.com/WonderCsabo/deckard-gradle/tree/PowerMock) branch.
