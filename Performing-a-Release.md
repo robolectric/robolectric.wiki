@@ -4,7 +4,7 @@
     ```sh
     git log --no-merges robolectric-3.1.1..robolectric-3.1.2
     ```
-1. Update the version number. Edit `/build.gradle` `version` to remove `-SNAPSHOT`.
+1. Update the version number. Edit `/gradle.properties` `version` to remove `-SNAPSHOT`.
 1. Commit and tag the changes:
 
     ```sh
