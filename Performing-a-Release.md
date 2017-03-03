@@ -28,6 +28,11 @@
     ```sh
     ./gradlew clean test upload
     ```
+1. Generate aggregated Javadocs and put them into the `robolectric.github.io` repository:
+
+    ```sh
+    ./gradlew aggregateJavadocs    # files are in build/docs/javadoc/...
+    ```
 1. Update the version number for the next release. Edit `/build.gradle` `version` to bump the version number and reinstate the `-SNAPSHOT` suffix.
 1. Commit the new development version number:
 
@@ -37,11 +42,6 @@
 1. Log into [Sonatype](https://oss.sonatype.org/#stagingRepositories) and close the staging repository.
 1. Use the staging repository URL to test the uploaded artifacts.
 1. Once you've confirmed that everything is ok, release the staging artifacts.
-1. Generate aggregated Javadocs and them into the `robolectric.github.io` repository:
-
-    ```sh
-    ./gradlew aggregateJavadocs    # files are in build/docs/javadoc/...
-    ```
 1. Bump docs and related projects to point at the latest version:
     * Update [`README.md`](https://github.com/robolectric/robolectric/blob/master/README.md).
     * https://github.com/robolectric/robolectric.github.io/blob/source/source/getting-started.md
