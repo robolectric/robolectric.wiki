@@ -44,7 +44,7 @@
 1. Once you've confirmed that everything is ok, release the staging artifacts.
 1. Bump docs and related projects to point at the latest version:
     * Update [`README.md`](https://github.com/robolectric/robolectric/blob/master/README.md).
-    * https://github.com/robolectric/robolectric.github.io/blob/source/source/getting-started.md
+    * https://github.com/robolectric/robolectric.github.io/blob/master/_config.yml
     * https://github.com/robolectric/deckard/blob/master/build.gradle
 1. Wait for the new version to appear at [Maven Central](https://repo1.maven.org/maven2/org/robolectric/robolectric/).
 1. Publish the GitHub release notes. Update the [mailing list](http://groups.google.com/group/robolectric) and [Twitter account](http://twitter.com/robolectric).
