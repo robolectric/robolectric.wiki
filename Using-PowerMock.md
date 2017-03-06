@@ -1,4 +1,4 @@
-**NOTE:** PowerMock integration is currently broken, but will be fixed with Robolectric 3.3.
+**NOTE:** _PowerMock integration is broken in Robolectric 3.1 and 3.2, but fixed in 3.3._
 
 ## Full working example
 
