@@ -21,7 +21,7 @@ testCompile "org.powermock:powermock-classloading-xstream:1.6.4"
 
 ```java
 @RunWith(RobolectricTestRunner.class)
-@Config(constants = BuildConfig.class, sdk = 21)
+@Config(constants = BuildConfig.class)
 @PowerMockIgnore({ "org.mockito.*", "org.robolectric.*", "android.*" })
 @PrepareForTest(Static.class)
 public class DeckardActivityTest {
@@ -39,12 +39,12 @@ public class DeckardActivityTest {
 }
 ```
 
-The [`PowerMockRule`](https://github.com/jayway/powermock/wiki/PowerMockRule) is needed to start `PowerMock` without using it with the `@RunWith` annotation (we already use `RobolectricTestRunner` for that). [`@PowerMockIgnore`](https://code.google.com/p/powermock/wiki/FAQ) is needed because we should not instrument the `Mockito` and `Robolectric` libraries themselves, also the Android classes are already instrumented by `Robolectric`.
+The [`PowerMockRule`](https://github.com/jayway/powermock/wiki/PowerMockRule) is needed to start `PowerMock` without using it with the `@RunWith` annotation (we already use `RobolectricTestRunner` for that). [`@PowerMockIgnore`](https://code.google.com/p/powermock/wiki/FAQ) is needed because we should not instrument the `Mockito` and `Robolectric` libraries themselves; also the Android classes are already instrumented by `Robolectric`.
 
-If you have problem with above approach, you can try following code.
+If you have a problem with above approach, you can try following.
 Extend following class to create your Robolectric test. [This project](https://github.com/Karumi/HeaderRecyclerView/tree/1.1.0/library/src/test/java/com/karumi/headerrecyclerview) uses following configurations.
 
-
+```java
     import org.junit.runner.RunWith;
     import org.powermock.core.classloader.annotations.PowerMockIgnore;
     import org.powermock.modules.junit4.PowerMockRunner;
@@ -66,9 +66,12 @@ Extend following class to create your Robolectric test. [This project](https://g
     public abstract class RobolectricTest {
     
     }
+```
 
 Do remember to use Powermock version of Mockito api, or you will get strange errors.
 
+```java
     import static org.powermock.api.mockito.PowerMockito.mock;
     import static org.powermock.api.mockito.PowerMockito.spy;
     import static org.powermock.api.mockito.PowerMockito.when;
+```
