@@ -46,6 +46,6 @@
     * Update [`README.md`](https://github.com/robolectric/robolectric/blob/master/README.md).
     * https://github.com/robolectric/robolectric.github.io/blob/master/_config.yml
     * https://github.com/robolectric/deckard/blob/master/build.gradle
-1. Wait for the new version to appear at [Maven Central](https://repo1.maven.org/maven2/org/robolectric/robolectric/).
+1. Wait for the new version to appear at [Maven Central](https://repo1.maven.org/maven2/org/robolectric/robolectric/) and [JCenter](http://jcenter.bintray.com/org/robolectric/robolectric/).
 1. Publish the GitHub release notes. Update the [mailing list](http://groups.google.com/group/robolectric) and [Twitter account](http://twitter.com/robolectric).
 1. Sit back and enjoy a refreshing beverage.
