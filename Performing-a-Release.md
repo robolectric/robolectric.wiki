@@ -4,7 +4,7 @@
     ```sh
     git log --no-merges robolectric-3.1.1..robolectric-3.1.2
     ```
-1. Update the version number. Edit `/gradle.properties` `version` to remove `-SNAPSHOT`.
+1. Update the version number. Edit `/gradle.properties` `thisVersion` to remove `-SNAPSHOT`.
 1. Commit and tag the changes:
 
     ```sh
@@ -33,7 +33,7 @@
     ```sh
     ./gradlew aggregateJavadocs    # files are in build/docs/javadoc/...
     ```
-1. Update the version number for the next release. Edit `/build.gradle` `version` to bump the version number and reinstate the `-SNAPSHOT` suffix.
+1. Update the version number for the next release. Edit `/gradle.properties` `thisVersion` to bump the version number and reinstate the `-SNAPSHOT` suffix.
 1. Commit the new development version number:
 
    ```sh
