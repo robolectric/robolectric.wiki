@@ -40,7 +40,10 @@
    git commit -am "Bump version to <next version number>-SNAPSHOT."
    ```
 1. Log into [Sonatype](https://oss.sonatype.org/#stagingRepositories) and close the staging repository.
-1. Use the staging repository URL to test the uploaded artifacts.
+1. Use the staging repository URL to test the uploaded artifacts. Add this to Deckard's `repositories` section:
+    maven {
+        url "https://oss.sonatype.org/content/repositories/orgrobolectric-____"
+    }
 1. Once you've confirmed that everything is ok, release the staging artifacts.
 1. Bump docs and related projects to point at the latest version:
     * Update [`README.md`](https://github.com/robolectric/robolectric/blob/master/README.md).
