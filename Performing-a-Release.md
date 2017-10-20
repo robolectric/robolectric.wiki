@@ -4,6 +4,7 @@
     ```sh
     git log --no-merges robolectric-3.1.1..robolectric-3.1.2
     ```
+1. Use `./gradlew checkForApiChanges` to find deprecation issues.
 1. Update the version number. Edit `/gradle.properties` `thisVersion` to remove `-SNAPSHOT`.
 1. Commit and tag the changes:
 
