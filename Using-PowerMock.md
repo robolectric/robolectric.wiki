@@ -11,10 +11,10 @@ Looking for an example? Check out the [`PowerMock`](https://github.com/WonderCsa
 Make sure to have these dependencies in addition to the standard `Robolectric` dependencies:
 
 ```groovy
-testCompile "org.powermock:powermock-module-junit4:1.6.4"
-testCompile "org.powermock:powermock-module-junit4-rule:1.6.4"
-testCompile "org.powermock:powermock-api-mockito:1.6.4"
-testCompile "org.powermock:powermock-classloading-xstream:1.6.4"
+testCompile "org.powermock:powermock-module-junit4:1.6.6"
+testCompile "org.powermock:powermock-module-junit4-rule:1.6.6"
+testCompile "org.powermock:powermock-api-mockito:1.6.6"
+testCompile "org.powermock:powermock-classloading-xstream:1.6.6"
 ```
 
 ### Create your test class:
