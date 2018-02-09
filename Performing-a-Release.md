@@ -1,19 +1,4 @@
-1. Make sure all GitHub issues/pull requests targeted at this release are closed; close the release.
-1. Write up release notes on the GitHub [Releases page](https://github.com/robolectric/robolectric/releases). You probably want to be doing this as you go. You can find changes using this command:
-
-    ```sh
-    git log --no-merges robolectric-3.1.1..robolectric-3.1.2
-    ```
-1. Use `./gradlew checkForApiChanges` to find deprecation issues.
-1. Update the version number. Edit `/gradle.properties` `thisVersion` to remove `-SNAPSHOT`.
-1. Commit and tag the changes:
-
-    ```sh
-    versionNumber=___
-    git commit -am "Bump version to $versionNumber."   
-    git tag -a -m "Version $versionNumber" robolectric-$versionNumber
-    git push && git push --tags
-    ```
+## Preparation
 1. Ensure you have imported the gpg signing keys, and you have signing and release credentials in your `~/.gradle/gradle.properties`:
 
     ```sh
@@ -23,7 +8,24 @@
     systemProp.sonatype-login=********
     systemProp.sonatype-password=********
     ```
+1. Make sure all GitHub issues/pull requests targeted at this release are closed; close the release.
+1. Write up release notes on the GitHub [Releases page](https://github.com/robolectric/robolectric/releases). You probably want to be doing this as you go. You can find changes using this command:
 
+    ```sh
+    git log --no-merges robolectric-3.1.1..robolectric-3.1.2
+    ```
+1. Use `./gradlew checkForApiChanges` to find deprecation issues.
+
+## Release
+1. Update the version number. Edit `/gradle.properties` `thisVersion` to remove `-SNAPSHOT`.
+1. Commit and tag the changes:
+
+    ```sh
+    versionNumber=___
+    git commit -am "Bump version to $versionNumber."   
+    git tag -a -m "Version $versionNumber" robolectric-$versionNumber
+    git push && git push --tags
+    ```
 1. Perform the actual release build:
 
     ```sh
