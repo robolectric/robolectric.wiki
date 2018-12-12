@@ -8,7 +8,7 @@
     systemProp.sonatype-login=********
     systemProp.sonatype-password=********
     ```
-1. Make sure all GitHub issues/pull requests targeted at this release are closed; close the release.
+1. Make sure all GitHub issues/pull requests [targeted at this release](https://github.com/robolectric/robolectric/milestones) are closed; close the release.
 1. Write up release notes on the GitHub [Releases page](https://github.com/robolectric/robolectric/releases). You probably want to be doing this as you go. You can find changes using this command:
 
     ```sh
