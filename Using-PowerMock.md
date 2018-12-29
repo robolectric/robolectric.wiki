@@ -41,6 +41,18 @@ public class DeckardActivityTest {
 
 The [`PowerMockRule`](https://github.com/jayway/powermock/wiki/PowerMockRule) is needed to start `PowerMock` without using it with the `@RunWith` annotation (we already use `RobolectricTestRunner` for that). [`@PowerMockIgnore`](https://code.google.com/p/powermock/wiki/FAQ) is needed because we should not instrument the `Mockito` and `Robolectric` libraries themselves; also the Android classes are already instrumented by `Robolectric`.
 
+If you use `androidx.test` [api](https://developer.android.com/reference/androidx/test/packages) which recommended at Robolectric 4.0, you must add `android.*` in PowerMockIngore block, or the test will failed with below error.
+```
+java.lang.IllegalStateException: No instrumentation registered! Must run under a registering instrumentation.
+
+	at androidx.test.platform.app.InstrumentationRegistry.getInstrumentation(InstrumentationRegistry.java:45)
+	at androidx.test.core.app.ApplicationProvider.getApplicationContext(ApplicationProvider.java:41)
+```
+
+```java
+@PowerMockIgnore({ "org.mockito.*", "org.robolectric.*", "android.*", "androidx.*" })
+```
+
 If you have a problem with above approach, you can try following.
 Extend following class to create your Robolectric test. [This project](https://github.com/Karumi/HeaderRecyclerView/tree/1.1.0/library/src/test/java/com/karumi/headerrecyclerview) uses following configurations.
 
