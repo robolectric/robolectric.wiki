@@ -18,7 +18,7 @@
 1. Use `./gradlew checkForApiChanges` to find deprecation issues.
 
 ## Release
-1. Update the version number. Edit `/gradle.properties` `thisVersion` to remove `-SNAPSHOT`.
+1. Update the version number. Edit `/gradle.properties` `thisVersion` to remove `-SNAPSHOT`. Version strings look like `4.2` or `4.2-alpha-1`.
 1. Commit and tag the changes:
 
     ```sh
