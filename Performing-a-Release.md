@@ -16,6 +16,7 @@
     git log --no-merges robolectric-3.1.1..robolectric-3.1.2
     ```
 1. Use `./gradlew checkForApiChanges` to find deprecation issues.
+1. Make sure you have a green build on `master`!
 
 ## Release
 1. Update the version number. Edit `/gradle.properties` `thisVersion` to remove `-SNAPSHOT`. Version strings look like `4.2` or `4.2-alpha-1`.
@@ -30,12 +31,16 @@
 1. Perform the actual release build:
 
     ```sh
-    ./gradlew clean test upload
+    ./gradlew clean upload aggregateDocs
     ```
-1. Generate aggregated Javadocs and put them into the `robolectric.github.io` repository:
+1. Add updated javadoc and jsondoc to the `robolectric.github.io` repository:
 
     ```sh
-    ./gradlew aggregateJavadocs    # files are in build/docs/javadoc/...
+    docRepo=../robolectric.github.io
+    docVersion=__
+    rm -rf $docRepo/javadoc/$docVersion $docRepo/assets/json-docs
+    mv build/docs/javadoc $docRepo/javadoc/$docVersion
+    mv build/docs/json $docRepo/assets/json-docs
     ```
 1. Update the version number for the next release. Edit `/gradle.properties` `thisVersion` to bump the version number and reinstate the `-SNAPSHOT` suffix.
 1. Commit the new development version number:
