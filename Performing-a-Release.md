@@ -36,7 +36,7 @@
 1. Perform the actual release build:
 
     ```sh
-    ./gradlew clean upload aggregateDocs
+    ./gradlew clean publish aggregateDocs
     ```
 1. Add updated javadoc and jsondoc to the `robolectric.github.io` repository:
 
