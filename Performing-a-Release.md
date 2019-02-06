@@ -19,6 +19,11 @@
 1. Make sure you have a green build on `master`!
 
 ## Release
+1. First beta release? Create a release branch:
+
+    ```sh
+    git co -b robolectric-4.2.x
+    ```
 1. Update the version number. Edit `/gradle.properties` `thisVersion` to remove `-SNAPSHOT`. Version strings look like `4.2` or `4.2-alpha-1`.
 1. Commit and tag the changes:
 
