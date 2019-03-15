@@ -68,7 +68,4 @@
     * https://github.com/robolectric/deckard/blob/master/build.gradle
 1. Wait for the new version to appear at [Maven Central](https://repo1.maven.org/maven2/org/robolectric/robolectric/) and [JCenter](http://jcenter.bintray.com/org/robolectric/robolectric/).
 1. Publish the GitHub release notes. Update the [mailing list](http://groups.google.com/group/robolectric) and [Twitter account](http://twitter.com/robolectric).
-1. Copy json javadoc to `robolectric.github.io` repo:
-    * `cp build/docs/json/* ../robolectric.github.io/assets/json-docs/`
-    * Commit and push.
 1. Sit back and enjoy a refreshing beverage.
