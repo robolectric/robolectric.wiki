@@ -1,1 +1,1 @@
-Hello
+The migration guide has moved to http://robolectric.org/migrating/
