@@ -1,6 +1,6 @@
 To shadow Kotlin based extension function of a class, you need to check the decompiled Java code of your Kotlin extension class to exactly get the signature of the method correct.
 
-For e.g.
+For e.g.:
 
 I created a "blur()" extension function to Android's Bitmap class and named that class "BitmapExt" and Kotlin file looked like, "BitmapExt.kt"
 
