@@ -15,7 +15,7 @@ fun Bitmap.blur(context: Context, radius: Float): Bitmap? {
 }
 ```
 
-Corresponding extension function looked like:
+Corresponding Shadow class looked like:
 
 ```
 @Implements(BitmapExt.class)
