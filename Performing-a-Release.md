@@ -25,7 +25,7 @@
 1. Make sure you have a green build on `master`!
 
 ## Release
-1. First beta release? Create a release branch:
+1. If this is the first -beta of a release, create a release branch. This is not necessary for -alpha releases.
 
     ```sh
     git co -b robolectric-4.2.x
