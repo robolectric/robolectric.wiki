@@ -8,6 +8,12 @@
     systemProp.sonatype-login=********
     systemProp.sonatype-password=********
     ```
+    Note, as of 2.1, GnuPG does not use secring.gpg, so you will need to export it using:
+
+    ```shell
+    gpg --keyring secring.gpg --export-secret-keys > ~/.gnupg/secring.gpg
+    ```
+
 1. Make sure all GitHub issues/pull requests [targeted at this release](https://github.com/robolectric/robolectric/milestones) are closed; close the release.
 1. Update `androidx.test` dependencies to final versions (as appropriate).
 1. Write up release notes on the GitHub [Releases page](https://github.com/robolectric/robolectric/releases). You probably want to be doing this as you go. You can find changes using this command:
@@ -33,10 +39,22 @@
     git tag -a -m "Version $versionNumber" robolectric-$versionNumber
     git push && git push --tags
     ```
-1. Perform the actual release build:
+2. Assemble all of the release artifacts:
 
     ```sh
-    ./gradlew clean publish aggregateDocs
+    ./gradlew assemble
+    ```
+1.  Run tests. Due to OOMs from running tests on all SDK versions, you may need to batch the tests:
+    ```sh
+    ./gradlew test -Drobolectric.enabledSdks=28,29
+    ./gradlew test -Drobolectric.enabledSdks=26,27
+    ./gradlew test -Drobolectric.enabledSdks=23,24,25
+    ./gradlew test -Drobolectric.enabledSdks=19,21,22
+    ./gradlew test -Drobolectric.enabledSdks=16,17,18
+    ```
+1. Upload the artifacts
+    ```sh
+    ./gradlew upload
     ```
 1. Add updated javadoc and jsondoc to the `robolectric.github.io` repository:
 
