@@ -42,7 +42,7 @@
 2. Assemble all of the release artifacts:
 
     ```sh
-    ./gradlew clean assemble
+    ./gradlew clean assemble aggregateDocs
     ```
 1.  Run tests. Due to OOMs from running tests on all SDK versions, you may need to batch the tests:
     ```sh
