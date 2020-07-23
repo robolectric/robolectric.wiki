@@ -42,7 +42,7 @@
 2. Assemble all of the release artifacts:
 
     ```sh
-    ./gradlew clean assemble aggregateDocs
+    ./gradlew clean assemble
     ```
 1.  Run tests. Due to OOMs from running tests on all SDK versions, you may need to batch the tests:
     ```sh
@@ -55,6 +55,10 @@
 1. Upload the artifacts
     ```sh
     ./gradlew upload
+    ```
+1. Assemble and aggregate Javadocs. Currently the docs only function properly when built using JDK9:
+    ```sh
+    PATH="/path/to/jdk9/bin:$PATH" ./gradlew clean aggregateDocs
     ```
 1. Add updated javadoc and jsondoc to the `robolectric.github.io` repository:
 
