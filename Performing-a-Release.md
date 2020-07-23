@@ -8,7 +8,7 @@
     systemProp.sonatype-login=********
     systemProp.sonatype-password=********
     ```
-    Note, as of 2.1, GnuPG does not use secring.gpg, so you will need to export it using:
+    Note, if you do not have `$HOME/.gnupg/secring.gpg` file, you may be running v2.1+ of GnuPG. If so you will need to export it using:
 
     ```shell
     gpg --keyring secring.gpg --export-secret-keys > ~/.gnupg/secring.gpg
@@ -42,7 +42,7 @@
 2. Assemble all of the release artifacts:
 
     ```sh
-    ./gradlew assemble
+    ./gradlew clean assemble
     ```
 1.  Run tests. Due to OOMs from running tests on all SDK versions, you may need to batch the tests:
     ```sh
