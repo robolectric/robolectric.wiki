@@ -1,5 +1,5 @@
 1) Clone the robolectric repository (e.g. `git clone https://github.com/robolectric/robolectric` or a fork).
-2) Run `./gradlew install`. It is also faster to run `SKIP_JAVADOC=true ./gradlew install`.
+2) Run `./gradlew install` in the Robolectric root directory. It is also faster to run `SKIP_JAVADOC=true ./gradlew install`.
 4) Add mavenLocal() to your project's root project build.gradle:
 
 ```gradle
