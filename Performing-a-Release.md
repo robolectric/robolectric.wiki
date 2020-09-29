@@ -46,6 +46,7 @@
     ```
 1.  Run tests. Due to OOMs from running tests on all SDK versions, you may need to batch the tests:
     ```sh
+    ./gradlew test -Drobolectric.enabledSdks=30
     ./gradlew test -Drobolectric.enabledSdks=28,29
     ./gradlew test -Drobolectric.enabledSdks=26,27
     ./gradlew test -Drobolectric.enabledSdks=23,24,25
