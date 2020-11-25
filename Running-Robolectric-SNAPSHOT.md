@@ -1,6 +1,6 @@
 1. Clone the robolectric repository: `git clone https://github.com/robolectric/robolectric`
 1. Check out the branch/commit that you want to run
-1. Run `./gradlew install` in the Robolectric root directory. It is also faster to run `SKIP_JAVADOC=true ./gradlew install`.
+1. Run `./gradlew publishMavenJavaPublicationToMavenLocal` in the Robolectric root directory. It is also faster to run `SKIP_JAVADOC=true ./gradlew publishMavenJavaPublicationToMavenLocal`.
 1. Add `mavenLocal()` to your project's root project build.gradle:
     ```gradle
     allprojects {
@@ -12,11 +12,11 @@
       }
     }
      ```
-1. Update your project to use the SNAPSHOT version of Roblectric (4.4-SNAPSHOT at time of writing).
+1. Update your project to use the SNAPSHOT version of Roblectric (4.5-SNAPSHOT at time of writing).
     ```gradle
     dependencies {
         ...
-        testImplementation 'org.robolectric:robolectric:4.4-SNAPSHOT'
+        testImplementation 'org.robolectric:robolectric:4.5-SNAPSHOT'
         ...
     }
     ```
