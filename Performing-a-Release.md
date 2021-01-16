@@ -44,7 +44,7 @@
     ```sh
     ./gradlew clean assemble
     ```
-1.  Run tests. Due to OOMs from running tests on all SDK versions, you may need to batch the tests:
+1.  Run tests: `./gradlew test`. If you are seeing OOMs you may need to batch the tests:
     ```sh
     ./gradlew test -Drobolectric.enabledSdks=30
     ./gradlew test -Drobolectric.enabledSdks=28,29
@@ -55,7 +55,7 @@
     ```
 1. Upload the artifacts
     ```sh
-    ./gradlew upload
+    ./gradlew publish
     ```
 1. Assemble and aggregate Javadocs. Currently the docs only function properly when built using JDK9:
     ```sh
