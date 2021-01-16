@@ -46,9 +46,8 @@
     ```
 1.  Run tests: `./gradlew test`. If you are seeing OOMs you may need to batch the tests:
     ```sh
-    ./gradlew test -Drobolectric.enabledSdks=30
-    ./gradlew test -Drobolectric.enabledSdks=28,29
-    ./gradlew test -Drobolectric.enabledSdks=26,27
+    ./gradlew test -Drobolectric.enabledSdks=29,30
+    ./gradlew test -Drobolectric.enabledSdks=26,27,28
     ./gradlew test -Drobolectric.enabledSdks=23,24,25
     ./gradlew test -Drobolectric.enabledSdks=19,21,22
     ./gradlew test -Drobolectric.enabledSdks=16,17,18
