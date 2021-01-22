@@ -56,7 +56,7 @@
     ```sh
     ./gradlew publish
     ```
-1. Assemble and aggregate Javadocs. Currently the docs only function properly when built using JDK9:
+1. Assemble and aggregate Javadocs. Currently the docs only function properly when built using JDK9 or JDK12+ (due to a bug related to links from the search box, https://bugs.openjdk.java.net/browse/JDK-8215291):
     ```sh
     PATH="/path/to/jdk9/bin:$PATH" ./gradlew clean aggregateDocs
     ```
