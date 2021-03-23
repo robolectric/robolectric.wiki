@@ -12,11 +12,11 @@
       }
     }
      ```
-1. Update your project to use the SNAPSHOT version of Roblectric (4.5-SNAPSHOT at time of writing).
+1. Update your project to use the SNAPSHOT version of Roblectric (4.6-SNAPSHOT at time of writing).
     ```gradle
     dependencies {
         ...
-        testImplementation 'org.robolectric:robolectric:4.5-SNAPSHOT'
+        testImplementation 'org.robolectric:robolectric:4.6-SNAPSHOT'
         ...
     }
     ```
