@@ -60,6 +60,10 @@
     ```sh
     PATH="/path/to/jdk9/bin:$PATH" ./gradlew clean aggregateDocs
     ```
+    or
+    ```sh
+    PATH="/path/to/jdk14/bin:$PATH" ./gradlew clean aggregateDocs
+    ```
 1. Add updated javadoc and jsondoc to the `robolectric.github.io` repository:
 
     ```sh
