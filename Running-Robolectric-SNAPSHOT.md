@@ -1,4 +1,4 @@
-1. Clone the robolectric repository: `git clone https://github.com/robolectric/robolectric`.
+1. Clone the robolectric repository: `git clone --recurse-submodules https://github.com/robolectric/robolectric`.
 1. Check out the branch/commit that you want to run.
 1. Run `./gradlew publishMavenJavaPublicationToMavenLocal` in the Robolectric root directory. It is also faster to run `SKIP_JAVADOC=true ./gradlew publishMavenJavaPublicationToMavenLocal`.
 1. Add `mavenLocal()` to your project's root project build.gradle:
@@ -11,11 +11,11 @@
       }
     }
     ```
-1. Update your project to use the SNAPSHOT version of Roblectric (4.6-SNAPSHOT at time of writing).
+1. Update your project to use the SNAPSHOT version of Roblectric (4.7-SNAPSHOT at time of writing).
     ```gradle
     dependencies {
         ...
-        testImplementation 'org.robolectric:robolectric:4.6-SNAPSHOT'
+        testImplementation 'org.robolectric:robolectric:4.7-SNAPSHOT'
         ...
     }
     ```
