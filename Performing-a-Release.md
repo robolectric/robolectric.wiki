@@ -35,7 +35,7 @@
 
     ```sh
     versionNumber=___
-    git commit -am "Bump version to $versionNumber."   
+    git commit -m "Bump version to $versionNumber."   
     git tag -a -m "Version $versionNumber" robolectric-$versionNumber
     git push && git push --tags
     ```
@@ -77,7 +77,7 @@
 1. Commit the new development version number:
 
    ```sh
-   git commit -am "Bump version to <next version number>-SNAPSHOT."
+   git commit -m "Bump version to <next version number>-SNAPSHOT."
    ```
 1. Log into [Sonatype](https://oss.sonatype.org/#stagingRepositories) and close the staging repository.
 1. Use the staging repository URL to test the uploaded artifacts. Add this to Deckard's `repositories` section:
