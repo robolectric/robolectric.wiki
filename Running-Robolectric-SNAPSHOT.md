@@ -1,6 +1,6 @@
 1. Clone the robolectric repository: `git clone --recurse-submodules https://github.com/robolectric/robolectric`.
 1. Check out the branch/commit that you want to run.
-1. Run `./gradlew publishMavenJavaPublicationToMavenLocal` in the Robolectric root directory. It is also faster to run `SKIP_JAVADOC=true ./gradlew publishMavenJavaPublicationToMavenLocal`. If you can't run it on Ubuntu 20.04 with icu building problem, you can `export CC=gcc` and `export CXX=g++` at your terminal before running this command to fix building problem temporarily.
+1. Run `./gradlew publishMavenJavaPublicationToMavenLocal` in the Robolectric root directory. It is also faster to run `SKIP_JAVADOC=true ./gradlew publishMavenJavaPublicationToMavenLocal`.
 1. Add `mavenLocal()` to your project's root project build.gradle:
     ```gradle
     allprojects {
