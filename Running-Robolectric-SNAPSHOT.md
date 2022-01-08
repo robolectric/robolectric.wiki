@@ -1,5 +1,6 @@
 1. Clone the robolectric repository: `git clone --recurse-submodules https://github.com/robolectric/robolectric`.
 1. Check out the branch/commit that you want to run.
+1. Run `sudo apt install cmake ninja` if you use Ubuntu or `brew install cmake ninja` if you use macOS to install build-tools used by Robolectric nativeruntime.
 1. Run `./gradlew publishMavenJavaPublicationToMavenLocal` in the Robolectric root directory. It is also faster to run `SKIP_JAVADOC=true ./gradlew publishMavenJavaPublicationToMavenLocal`.
 1. Add `mavenLocal()` to your project's root project build.gradle:
     ```gradle
