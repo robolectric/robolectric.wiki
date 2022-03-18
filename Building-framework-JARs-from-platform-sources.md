@@ -5,7 +5,7 @@ https://repo1.maven.org/maven2/org/robolectric/android-all/
 
 The current set of framework JARs used by Robolectric is also contained in [AndroidSdk.groovy](https://github.com/robolectric/robolectric/blob/master/buildSrc/src/main/groovy/AndroidSdk.groovy).
 
-The process to build these framework JARs usable by Robolectric is straightforward. The build rule for the JAR is the `robolectric-host-android_all` target in the [robolectric-shadows Android.bp file](https://cs.android.com/android/platform/superproject/+/master:external/robolectric-shadows/Android.bp;l=112).
+The process to build these framework JARs usable by Robolectric is straightforward. The build rule for the JAR is the `robolectric-host-android_all` target in the [robolectric-shadows Android.bp file](https://cs.android.com/android/platform/superproject/+/master:external/robolectric-shadows/Android.bp;l=112). `robolectric-shadows` is the canonical location of Robolectric sources in the Android platform.
 
 After executing this build rule, a file `android-all-robolectric.jar`
 
