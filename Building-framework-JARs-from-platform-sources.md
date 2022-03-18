@@ -1,4 +1,4 @@
-Robolectric uses a set of Android framework JARs that are compiled from platform sources. Robolectric itself is compiled against the latest framework JAR. During runtime, tests can specify an SDK version to use, and Robolectric will create a sandbox and use the corresponding JAR to resolve Android framework classes.
+Robolectric uses a set of Android framework JARs that are compiled from Android platform sources. Note that these are not the stub jars that are managed by Android Studio -- they contain the actual Android Java framework implementation that gets loaded onto system images. Robolectric itself is compiled against the latest framework JAR. During runtime, tests can specify an SDK version to use, and Robolectric will create a sandbox and use the corresponding JAR to resolve Android framework classes.
 
 You can see all of the framework JARs that have been used by Robolectric here:
 https://repo1.maven.org/maven2/org/robolectric/android-all/
@@ -7,7 +7,7 @@ The current set of framework JARs used by Robolectric is also contained in [Andr
 
 The process to build these framework JARs usable by Robolectric is straightforward. The build rule for the JAR is the `robolectric-host-android_all` target in the [robolectric-shadows Android.bp file](https://cs.android.com/android/platform/superproject/+/master:external/robolectric-shadows/Android.bp;l=112). `robolectric-shadows` is the canonical location of Robolectric sources in the Android platform.
 
-After executing this build rule, a file `android-all-robolectric.jar`
+After executing this build rule, a file `android-all-robolectric.jar` is generated which contains the implementation of the framework jar.
 
 In more details, to check out AOSP and build this JAR, install the `repo` program, and run:
 
