@@ -23,9 +23,10 @@ export DIST_DIR=$ANDROID_ROOT/out/dist
 . build/envsetup.sh
 lunch $LUNCH-eng
 m -j robolectric-host-android_all
+# the framework JAR is now contained in `out/host/linux-x86/framework/robolectric-host-android_all.jar`
 ```
 
-Alternatively, the Robolectric framework JAR is generated as a dist artifact for the `sdk` target, so you can also run `m -j sdk`, and locate the Robolectric JAR in `out/dist/android-all-robolectric.jar`.
+Alternatively, the Robolectric framework JAR is generated as a dist artifact for the `sdk` target, so you can also run `m -j sdk dist`, and locate the Robolectric JAR in `out/dist/android-all-robolectric.jar`.
 
 The JAR files that get used by Robolectric originate from an internal Google continuous integration tool for Android for simplicity. These are equivalent to the AOSP version after the AOSP branch is synced with the internal Google branch, which happens as part of the Android release process.
 
