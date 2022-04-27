@@ -34,7 +34,7 @@
 1. This step is not necessary for -alpha releases. If this is a regular release, ensure that a release branch has been created. For instance, for 4.2.x releases, ensure that the branch exists:
 
     ```sh
-    git co -b robolectric-4.2.x
+    git checkout -b robolectric-4.2.x
     ```
 1. Update the version number. Edit `gradle.properties` to remove `-SNAPSHOT`. Version strings look like `4.2` or `4.2-alpha-1`.
 1. Commit and tag the changes:
