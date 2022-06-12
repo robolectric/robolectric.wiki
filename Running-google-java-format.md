@@ -9,5 +9,5 @@ git diff -U0 $(git merge-base HEAD origin/master) | python3 $HOME/google-java-fo
 # commit the changes
 ```
 
-*Note: the `origin` is the remote name for official Robolectric git repo link(git@github.com:robolectric/robolectric.git or https://github.com/robolectric/robolectric.git), and we should change `origin` to local one if `origin` is not official Robolectric git repo link, otherwise those commands will add unrelated formatting changes sometimes.*
+*Note: the `origin` is the remote name for official Robolectric git repo link(git@github.com:robolectric/robolectric.git or https://github.com/robolectric/robolectric.git), and we should change `origin` to local remote name that refers to official Robolectric git repo link, if `origin` is not; otherwise those commands will add unrelated formatting changes sometimes.*
 
