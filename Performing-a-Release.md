@@ -72,7 +72,7 @@
     }
     ```
 
-    Next, update the test dependencies to the new (staged) version. You may also want to run it on Mac M1 to ensure that the native runtime has built properly.
+1. Go to a sample Android app that contains a Robolectric test. Update the test dependencies to the new (staged) version. Validate that the release has the expected functionality. For instance, if the release supports a new SDK level, ensure that a test can run on that new SDK level. It is also important to verify that native SQLite and native graphics calls work, on both Linux x86_64 and Mac M1.
 
 1. Once you've confirmed that everything is ok, release the staging artifacts.
 
