@@ -31,14 +31,14 @@
 1. You may want to check if the `google` branch is ahead of the `master` branch and if there are any commits you would like to include in the release. Releases are performed from the `master` branch.
 
 ## Release
-1. This step is not necessary for -alpha releases. If this is a regular release, ensure that a release branch has been created. For instance, for 4.2.x releases, ensure that the branch exists:
+1. Ensure that a release branch has been created. For instance, for 4.2.x releases, ensure that the branch exists:
 
     ```sh
     git checkout master
     git pull
     git checkout -b robolectric-4.2.x
     ```
-1. Update the version number. Edit `gradle.properties` to remove `-SNAPSHOT`. Version strings look like `4.2` or `4.2-alpha-1`.
+1. Update the version number. Edit `gradle.properties` to remove `-SNAPSHOT`. Version strings look like `4.2` or `4.2-beta-1`.
 1. Commit and tag the changes:
 
     ```sh
@@ -46,13 +46,11 @@
     git commit -m "Bump version to $versionNumber."   
     ```
 
-1. Visit https://github.com/robolectric/robolectric/actions/workflows/build_native_runtime.yml and find the most recent run that completed successfully in the `master` branch. Click on that run and record the run id (it is part of the URL, e.g. https://github.com/robolectric/robolectric/actions/runs/<run_id>).
-
 
 1. Assemble all of the release artifacts:
 
     ```sh
-    GITHUB_USER=<github user> GITHUB_TOKEN=<personal access token> NATIVERUNTIME_ACTION_RUN_ID=<run_id> ./gradlew clean assemble
+    /gradlew clean assemble
     ```
 1.  Run tests in your local workstation:
     ```sh
@@ -76,21 +74,22 @@
 
     Next, update the test dependencies to the new (staged) version. You may also want to run it on Mac M1 to ensure that the native runtime has built properly.
 
+1. Once you've confirmed that everything is ok, release the staging artifacts.
+
+
 1. If everything has worked so far, tag the new version:
    
    ```sh
    git tag -a -m "Version $versionNumber" robolectric-$versionNumber
-   git push origin master && git push origin robolectric-$versionNumber
+   git push origin robolectric-$versionNumber
    ```
-
-1. Once you've confirmed that everything is ok, release the staging artifacts.
 
 1. Wait for the new version to appear at [Maven Central](https://repo1.maven.org/maven2/org/robolectric/robolectric/).
 
 1. Publish the GitHub release notes. Update the [mailing list](http://groups.google.com/group/robolectric) and [Twitter account](http://twitter.com/robolectric).
 
-1. Update the version number for the next release. Edit `/gradle.properties` `thisVersion` to bump the version number and reinstate the `-SNAPSHOT` suffix.
-1. Commit the new development version number:
+1. Switch to the `master` branch. Ensure that the version number is bumped and contains the `-SNAPSHOT` suffix.
+1. If it is not, commit the new development version number:
 
    ```sh
    git commit -m "Bump version to <next version number>-SNAPSHOT."
