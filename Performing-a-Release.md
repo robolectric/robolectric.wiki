@@ -24,20 +24,42 @@
     systemProp.sonatype-password=********
     ```
 
-1. Ensure you have access to a GitHub personal access token. This is required to fetch all nativeruntime artifacts from GitHub's CI. Visit https://github.com/settings/tokens to generate one for releasing Robolectric.
-
-1. Make sure you have a green build on `master`!
-
 1. You may want to check if the `google` branch is ahead of the `master` branch and if there are any commits you would like to include in the release. Releases are performed from the `master` branch.
 
 ## Release
+
+> [!IMPORTANT]
+> None of these instructions require a force-push. If you find yourself needing a force push, something went wrong, and you should reset and start over.
+
+> [!IMPORTANT]
+> Never release anything (to either MavenCentral or the `git push` commands) until the release has been validated using the MavenCentral staging repository.
+
+1. Ensure that you are on the latest master branch of the GitHub repository.
+
+   ```sh
+   git fetch origin
+   git checkout master
+   git pull
+   ```
+
+   If there are errors, it usually means you have extra commits in the `master` branch, and you should either save those commits in a new branch, or do `git checkout master && git reset --hard origin/master`.
+
+
 1. Ensure that a release branch has been created. For instance, for 4.2.x releases, ensure that the branch exists:
 
     ```sh
-    git checkout master
-    git pull
     git checkout -b robolectric-4.2.x
     ```
+
+1. If the release branch already exists, ensure that it updated to the latest version
+
+    ```sh
+    git checkout robolectric-4.2.x
+    git pull
+    ```
+
+   If there are errors, it usually means you have extra commits in the release branch, and you should either save those commits in a new branch, or do e.g. `git checkout robolectric-4.2.x && git reset --hard origin/robolectric-4.2.x`.
+
 1. Update the version number. Edit `gradle.properties` to remove `-SNAPSHOT`. Version strings look like `4.2` or `4.2-beta-1`.
 1. Commit and tag the changes:
 
