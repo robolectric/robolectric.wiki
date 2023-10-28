@@ -76,7 +76,7 @@
     ```
 1.  Run tests in your local workstation:
     ```sh
-    ./gradlew test
+    ./gradlew test --parallel -Dorg.gradle.workers.max=4 -Drobolectric.alwaysIncludeVariantMarkersInTestName=true
     ```
 
 1. Upload the artifacts
