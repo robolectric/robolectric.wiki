@@ -99,21 +99,24 @@
     > It is also important to verify that native functionality (e.g. SQLite and graphics) work on both Linux x86_64 and Mac M1.
 
 
-1. If everything has worked so far, push the release to GitHub:
-   ```sh
-   git push origin robolectric-4.2.x
-   ```
-    > [!IMPORTANT]
-    > If you encounter an error here, it means your release branch is outdated or contains extra commits. Reset and start over.
+1. If everything has worked so far, it's time to actually release the artifacts!
 
-1. Tag the new version:
-   
-   ```sh
-   git tag -a -m "Version $versionNumber" robolectric-$versionNumber
-   git push origin robolectric-$versionNumber
-   ```
+    * Push the commits to the release branch
 
-1. Once you've confirmed that everything is ok, release the staging artifacts to MavenCentral.
+      ```sh
+       git push origin robolectric-4.2.x
+       ```
+       > [!IMPORTANT]
+       > If you encounter an error here, it means your release branch is outdated or contains extra commits. Reset and start over.
+
+    * Tag the new version and push the tag
+
+       ```sh
+       git tag -a -m "Version $versionNumber" robolectric-$versionNumber
+       git push origin robolectric-$versionNumber
+       ```
+
+     * Release the staging artifacts to MavenCentral.
 
 1. Wait for the new version to appear at [Maven Central](https://repo1.maven.org/maven2/org/robolectric/robolectric/).
 
