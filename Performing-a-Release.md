@@ -150,3 +150,5 @@
     ```
 1. Update `robolectric.github.io`'s `_config.yml` to add new version to the sidebar, and update latest version information.
 1. `ln -sfn $docVersion javadoc/latest`
+
+See https://github.com/robolectric/robolectric.github.io/pull/175 as example.
