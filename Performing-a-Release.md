@@ -133,15 +133,11 @@
     * Update [`README.md`](https://github.com/robolectric/robolectric/blob/master/README.md).
     * https://github.com/robolectric/robolectric.github.io/blob/master/_config.yml
 
-## Updating docs
+## Update docs
 
-1. Assemble and aggregate Javadocs. Currently the docs only function properly when built using JDK9 or JDK12+ (due to a bug related to links from the search box, https://bugs.openjdk.java.net/browse/JDK-8215291):
+1. Assemble and aggregate Javadocs:
     ```sh
-    PATH="/path/to/jdk9/bin:$PATH" ./gradlew clean aggregateDocs
-    ```
-    or
-    ```sh
-    PATH="/path/to/jdk14/bin:$PATH" ./gradlew clean aggregateDocs
+   ./gradlew clean aggregateDocs
     ```
 1. Add updated javadoc and jsondoc to the `robolectric.github.io` repository:
 
@@ -152,4 +148,5 @@
     mv build/docs/javadoc $docRepo/javadoc/$docVersion
     mv build/docs/json $docRepo/assets/json-docs
     ```
-
+1. Update `robolectric.github.io`'s `_config.yml` to add new version to the sidebar, and update latest version information.
+1. `ln -sfn $docVersion javadoc/latest`
