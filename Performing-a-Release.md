@@ -144,11 +144,9 @@
     ```sh
     docRepo=../robolectric.github.io
     docVersion=__
-    rm -rf $docRepo/javadoc/$docVersion $docRepo/assets/json-docs
-    mv build/docs/javadoc $docRepo/javadoc/$docVersion
-    mv build/docs/json $docRepo/assets/json-docs
+    mv build/docs/javadoc $docRepo/docs/javadoc/$docVersion
     ```
-1. Update `robolectric.github.io`'s `_config.yml` to add new version to the sidebar, and update latest version information.
-1. `ln -sfn $docVersion javadoc/latest`
+1. Update `robolectric.github.io`'s `mkdocs.yml` to add new version to the sidebar, and update latest version information. Search `Javadoc` to find the place to modify.
+1. `ln -sfn $docVersion docs/javadoc/latest`
 
 See https://github.com/robolectric/robolectric.github.io/pull/175 as example.
