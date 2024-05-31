@@ -131,7 +131,7 @@
 
 1. Bump docs and related projects to point at the latest version:
     * Update [`README.md`](https://github.com/robolectric/robolectric/blob/master/README.md).
-    * https://github.com/robolectric/robolectric.github.io/blob/master/_config.yml
+    * https://github.com/robolectric/robolectric.github.io/blob/master/mkdocs.yml
 
 ## Update docs
 
