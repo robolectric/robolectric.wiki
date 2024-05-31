@@ -72,7 +72,7 @@
 1. Assemble all of the release artifacts:
 
     ```sh
-    /gradlew clean assemble
+    ./gradlew clean assemble
     ```
 1.  Run tests in your local workstation:
     ```sh
@@ -135,16 +135,20 @@
 
 ## Update docs
 
-1. Assemble and aggregate Javadocs:
+1. Assemble and aggregate the Javadocs:
     ```sh
    ./gradlew clean aggregateDocs
     ```
-1. Add updated javadoc and jsondoc to the `robolectric.github.io` repository:
 
+1. Add the updated Javadocs and jsondoc to the [`robolectric.github.io`](https://github.com/robolectric/robolectric.github.io) repository:
     ```sh
     docRepo=../robolectric.github.io
-    docVersion=__
+    docVersion=<robolectric_version> # Replace with the new version
     mv build/docs/javadoc $docRepo/docs/javadoc/$docVersion
     ```
-1. Update `robolectric.github.io`'s `mkdocs.yml` to add new version to the sidebar, and update latest version information. Search `Javadoc` to find the place to modify.
+
+1. Update `robolectric.github.io`'s [`mkdocs.yml`](https://github.com/robolectric/robolectric.github.io/blob/master/mkdocs.yml):
+    * Update `extra.robolectric.version` to the new version.
+    * Add a new entry to `nav.Resources.Javadoc` for the new version.
+
 1. `ln -sfn $docVersion docs/javadoc/latest`
