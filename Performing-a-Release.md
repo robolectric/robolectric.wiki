@@ -14,7 +14,7 @@
 
     This will prompt you for your user password.
 
-1. Once  you have imported the gpg signing keys, ensure that you have signing and release credentials in your `~/.gradle/gradle.properties`. You can ask a Robolectric maintainer what the password and sonatype login is.
+1. Once you have imported the gpg signing keys, ensure that you have signing and release credentials in your `~/.gradle/gradle.properties`. You can ask a Robolectric maintainer what the password and sonatype login is.
 
     ```sh
     signing.keyId=B408DBD5
@@ -34,7 +34,7 @@
 > [!IMPORTANT]
 > Never release anything (to either MavenCentral or the `git push` commands) until the release has been validated using the MavenCentral staging repository.
 
-1. Ensure that you are on the latest master branch of the GitHub repository.
+1. Ensure that you are on the latest `master` branch of the GitHub repository.
 
    ```sh
    git fetch origin
@@ -51,7 +51,7 @@
     git checkout -b robolectric-4.2.x
     ```
 
-1. If the release branch already exists, ensure that it updated to the latest version
+1. If the release branch already exists, ensure that it is updated to the latest version
 
     ```sh
     git checkout robolectric-4.2.x
