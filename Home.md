@@ -1,1 +1,1 @@
-Migration guide has moved to http://robolectric.org/migrating/
+Migration guide has moved to https://robolectric.org/migrating/
