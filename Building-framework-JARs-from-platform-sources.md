@@ -3,7 +3,7 @@ Robolectric uses a set of Android framework Jars that are compiled from Android 
 You can see all of the framework Jars that have been used by Robolectric here:
 https://repo1.maven.org/maven2/org/robolectric/android-all/
 
-The current set of framework Jars used by Robolectric is also contained in [AndroidSdk.groovy](https://github.com/robolectric/robolectric/blob/master/buildSrc/src/main/groovy/AndroidSdk.groovy).
+The current set of framework Jars used by Robolectric is also contained in [AndroidSdk.kt](https://github.com/robolectric/robolectric/blob/master/buildSrc/src/main/java/AndroidSdk.kt).
 
 The process to build these framework Jars usable by Robolectric is straightforward. The build rule for the JAR is the `robolectric-host-android_all` target in the [robolectric-shadows Android.bp file](https://cs.android.com/android/platform/superproject/+/master:external/robolectric-shadows/Android.bp;l=112). `robolectric-shadows` is the canonical location of Robolectric sources in the Android platform.
 
@@ -11,7 +11,7 @@ After executing this build rule, a file `android-all-robolectric.jar` is generat
 
 In more details, to check out AOSP and build this Jar, install the `repo` program, and run:
 
-```
+```bash
 mkdir aosp-master
 cd aosp-master
 repo init -u https://android.googlesource.com/platform/manifest -b master
@@ -30,4 +30,4 @@ Alternatively, the Robolectric framework Jar is generated as a dist artifact for
 
 The Jar files that get uploaded to Robolectric's maven package (org.robolectric.android-all) originate from an internal Google continuous integration tool for Android. This is done for simplicity and integrity. These Jars equivalent to the AOSP version after the AOSP branch is synced with the internal Google branch, which happens as part of the Android release process.
 
-Note also that Robolectric by default uses preinstrumented framework Jars. The preinstrumented jars the original framework JARs that have undergone Robolectric [instrumentation](https://github.com/robolectric/robolectric/blob/master/preinstrumented/src/main/java/org/robolectric/preinstrumented/JarInstrumentor.java) (i.e. bytecode transformation to support the JVM and shadowing, see [ClassInstrumentor](https://github.com/robolectric/robolectric/blob/master/sandbox/src/main/java/org/robolectric/internal/bytecode/ClassInstrumentor.java). This reduces the amount of runtime overhead required to load Android classes.
+Note also that Robolectric by default uses preinstrumented framework Jars. The preinstrumented jars the original framework JARs that have undergone Robolectric [instrumentation](https://github.com/robolectric/robolectric/blob/master/preinstrumented/src/main/java/org/robolectric/preinstrumented/JarInstrumentor.java) (i.e. bytecode transformation to support the JVM and shadowing, see [ClassInstrumentor](https://github.com/robolectric/robolectric/blob/master/sandbox/src/main/java/org/robolectric/internal/bytecode/ClassInstrumentor.java)). This reduces the amount of runtime overhead required to load Android classes.
