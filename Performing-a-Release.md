@@ -84,6 +84,23 @@
     ./gradlew publish
     ```
 
+1. Upload the artifacts from the staging area to Central Portal:
+
+    Print the auth token. It should start with `ZFN...`
+    ```sh
+    echo $(grep 'systemProp.sonatype-login' ~/.gradle/gradle.properties | cut -d'=' -f2):$(grep 'systemProp.sonatype-password' ~/.gradle/gradle.properties | cut -d'=' -f2) | base64
+    ```
+
+    Next, list the repository in the staging area, and note the `key`:
+    ```sh
+    curl -X GET -H "Authorization: Bearer <auth-token>" https://ossrh-staging-api.central.sonatype.com/manual/search/repositories
+    ```
+
+    Finally, upload the artifacts:
+    ```sh
+    curl -X POST -H "Authorization: Bearer <auth-token>" "https://ossrh-staging-api.central.sonatype.com/manual/upload/repository/<key>"
+    ```
+
 1. Log into [Central Portal](https://central.sonatype.com/) and ensure that the repositories are validated.
 
 1. Use the staging repository URL to test the uploaded artifacts. Add this to your sample app's `repositories` section.
