@@ -146,7 +146,7 @@
             header(HttpHeaderAuthentication)
         }
     }
-```
+    ```
 
 1. Go to a sample Android app that contains a Robolectric test. Update the test dependencies to the new (staged) version. Validate that the release has the expected functionality. For instance, if the release supports a new SDK level, ensure that a test can run on that new SDK level. 
     > [!IMPORTANT]
