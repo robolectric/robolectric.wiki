@@ -84,13 +84,29 @@
     ./gradlew publish
     ```
 
-1. Log into [Sonatype](https://oss.sonatype.org/#stagingRepositories) and close the staging repository.
+1. Log into [Central Portal](https://central.sonatype.com/) and ensure that the repositories are validated.
 
 1. Use the staging repository URL to test the uploaded artifacts. Add this to your sample app's `repositories` section.
 
-    ```
+    ```kt
+    import java.util.Base64
+
     maven {
-        url "https://oss.sonatype.org/content/repositories/orgrobolectric-____"
+      name = "MavenCentralStaging"
+      url = uri("https://central.sonatype.com/api/v1/publisher/deployments/download/")
+
+      credentials(HttpHeaderCredentials::class) {
+        name = "Authorization"
+        val user = System.getProperty("sonatype-login") ?: error("System property 'sonatype-login' is not set.")
+        val pass = System.getProperty("sonatype-password") ?: error("System property 'sonatype-password' is not set.")
+        // Encode credentials for Basic Authentication
+        val encodedCredentials = Base64.getEncoder().encodeToString("$user:$pass".toByteArray())
+        value = "Basic $encodedCredentials"
+      }
+
+      authentication {
+        create<HttpHeaderAuthentication>("header")
+      }
     }
     ```
 
