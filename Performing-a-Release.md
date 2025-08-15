@@ -105,6 +105,7 @@
 
 1. Use the staging repository URL to test the uploaded artifacts. Add this to your sample app's `repositories` section.
 
+    Kotlin code:
     ```kt
     import java.util.Base64
 
@@ -126,6 +127,26 @@
       }
     }
     ```
+
+    Groovy code:
+    ```groovy
+    maven {
+        name = "MavenCentralStaging"
+        url = "https://central.sonatype.com/api/v1/publisher/deployments/download/"
+
+        credentials(HttpHeaderCredentials) {
+            name = "Authorization"
+            def user = System.getProperty("sonatype-login")
+            def pass = System.getProperty("sonatype-password")
+            def encodedCredentials = Base64.getEncoder().encodeToString("${user}:${pass}".getBytes())
+            value = "Basic ${encodedCredentials}"
+        }
+
+        authentication {
+            header(HttpHeaderAuthentication)
+        }
+    }
+```
 
 1. Go to a sample Android app that contains a Robolectric test. Update the test dependencies to the new (staged) version. Validate that the release has the expected functionality. For instance, if the release supports a new SDK level, ensure that a test can run on that new SDK level. 
     > [!IMPORTANT]
