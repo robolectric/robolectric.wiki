@@ -175,7 +175,7 @@
 
 1. Wait for the new version to appear at [Maven Central](https://repo1.maven.org/maven2/org/robolectric/robolectric/).
 
-1. Publish the GitHub release notes. Update the [mailing list](http://groups.google.com/group/robolectric) and [Twitter account](http://twitter.com/robolectric).
+1. Publish the [GitHub release notes](https://github.com/robolectric/robolectric/releases/new).
 
 1. Switch to the `master` branch. Ensure that the version number is bumped and contains the `-SNAPSHOT` suffix.
 1. If it is not, commit the new development version number:
