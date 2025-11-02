@@ -65,8 +65,7 @@
 
     ```sh
     versionNumber=___
-    git add gradle.properties
-    git commit -m "Bump version to $versionNumber."
+    git commit -m "Bump version to $versionNumber."   
     ```
 
 
