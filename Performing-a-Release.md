@@ -1,7 +1,7 @@
 ## Preparation
 1. In order to sign release artifacts, you will need to have access to the Robolectric GPG key. Ask a Robolectric maintainer for the Robolectric key. Once you have it, run:
     ```shell
-    gpg --import robolectric.asc
+    gpg --batch --import robolectric.asc
     ```
 
     This will prompt you for the key password (ask an existing Robolectric maintainer what this is).
