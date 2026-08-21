@@ -93,7 +93,7 @@
 
     Next, list the repository in the staging area, and note the `key`:
     ```sh
-    curl -X GET -H "Authorization: Bearer <auth-token>" https://ossrh-staging-api.central.sonatype.com/manual/search/repositories
+    curl -X GET -H "Authorization: Bearer <auth-token>" https://ossrh-staging-api.central.sonatype.com/manual/search/repositories?ip=any
     ```
 
     Finally, upload the artifacts:
